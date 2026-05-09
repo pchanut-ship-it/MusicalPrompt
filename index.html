@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Prompt Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        select, textarea, input {
+            transition: all 0.2s ease-in-out;
+        }
+        select:focus, textarea:focus, input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg">
+                    <i data-lucide="music-4" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-tight">AI Music Prompt Generator</h1>
+                    <p class="text-xs text-slate-500">สร้างคำสั่งสำหรับ AI แต่งเพลง (Suno, Udio, Lyria)</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <div class="space-y-6">
+            
+            <form id="promptForm" class="space-y-6">
+                <!-- 1) แนวเพลง -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="radio" class="w-5 h-5 text-indigo-500"></i>
+                        1) แนวเพลง (Genre)
+                    </label>
+                    <select id="genre" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-lg p-3 custom-scrollbar">
+                        <option value="" disabled selected>เลือกแนวเพลง...</option>
+                        <optgroup label="กลุ่มดนตรียอดนิยม (Pop & Modern)">
+                            <option value="Modern Pop">Modern Pop</option>
+                            <option value="Bubblegum Pop">Bubblegum Pop</option>
+                            <option value="K-Pop">K-Pop</option>
+                            <option value="J-Pop">J-Pop</option>
+                            <option value="Indie Pop">Indie Pop</option>
+                            <option value="Contemporary R&B">Contemporary R&B</option>
+                            <option value="Soul">Soul</option>
+                            <option value="Neo-Soul">Neo-Soul</option>
+                            <option value="Motown">Motown</option>
+                            <option value="Modern Country">Modern Country</option>
+                            <option value="Bluegrass">Bluegrass</option>
+                            <option value="Outlaw Country">Outlaw Country</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มจังหวะและกวี (Hip-Hop & Urban)">
+                            <option value="Boom Bap Hip-Hop">Boom Bap Hip-Hop</option>
+                            <option value="Trap">Trap</option>
+                            <option value="Gangsta Rap">Gangsta Rap</option>
+                            <option value="Old School Hip-Hop">Old School Hip-Hop</option>
+                            <option value="Dancehall">Dancehall</option>
+                            <option value="Roots Reggae">Roots Reggae</option>
+                            <option value="Ska">Ska</option>
+                            <option value="Rocksteady">Rocksteady</option>
+                            <option value="70s Funk">70s Funk</option>
+                            <option value="P-Funk">P-Funk</option>
+                            <option value="Acid Jazz">Acid Jazz</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มดนตรีร็อกและพลังงานสูง (Rock & Alternative)">
+                            <option value="Classic Rock">Classic Rock</option>
+                            <option value="Hard Rock">Hard Rock</option>
+                            <option value="Psychedelic Rock">Psychedelic Rock</option>
+                            <option value="Grunge">Grunge</option>
+                            <option value="Britpop">Britpop</option>
+                            <option value="Shoegaze">Shoegaze</option>
+                            <option value="Post-Punk">Post-Punk</option>
+                            <option value="Heavy Metal">Heavy Metal</option>
+                            <option value="Thrash Metal">Thrash Metal</option>
+                            <option value="Nu-Metal">Nu-Metal</option>
+                            <option value="Pop-Punk">Pop-Punk</option>
+                            <option value="Hardcore Punk">Hardcore Punk</option>
+                            <option value="Ska-Punk">Ska-Punk</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มดนตรีอิเล็กทรอนิกส์ (Electronic & Dance)">
+                            <option value="House">House</option>
+                            <option value="Techno">Techno</option>
+                            <option value="Trance">Trance</option>
+                            <option value="Dubstep">Dubstep</option>
+                            <option value="Hardstyle">Hardstyle</option>
+                            <option value="Lo-Fi Hip-Hop">Lo-Fi Hip-Hop</option>
+                            <option value="Vaporwave">Vaporwave</option>
+                            <option value="Synthwave">Synthwave (80s style)</option>
+                            <option value="IDM">IDM</option>
+                            <option value="Glitch">Glitch</option>
+                            <option value="Industrial">Industrial</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มดนตรีบรรเลงและคลาสสิก (Instrumental & Classical)">
+                            <option value="Baroque">Baroque</option>
+                            <option value="Romantic Classical">Romantic</option>
+                            <option value="Minimalism Classical">Minimalism</option>
+                            <option value="Contemporary Classical">Contemporary Classical</option>
+                            <option value="Epic Orchestral">Epic Orchestral</option>
+                            <option value="Horror Soundscapes">Horror Soundscapes</option>
+                            <option value="Fantasy Ambient">Fantasy Ambient</option>
+                            <option value="Swing Jazz">Swing</option>
+                            <option value="Bebop">Bebop</option>
+                            <option value="Cool Jazz">Cool Jazz</option>
+                            <option value="Gypsy Jazz">Gypsy Jazz</option>
+                            <option value="Jazz Fusion">Fusion</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มดนตรีท้องถิ่นและพื้นเมือง (World Music)">
+                            <option value="Salsa">Salsa</option>
+                            <option value="Reggaeton">Reggaeton</option>
+                            <option value="Bossa Nova">Bossa Nova</option>
+                            <option value="Bachata">Bachata</option>
+                            <option value="Afrobeats">Afrobeats</option>
+                            <option value="Highlife">Highlife</option>
+                            <option value="Desert Blues">Desert Blues</option>
+                            <option value="Asian Influences (Guzheng)">Asian Influences (Guzheng - จีน)</option>
+                            <option value="Asian Influences (Koto)">Asian Influences (Koto - ญี่ปุ่น)</option>
+                            <option value="Asian Influences (Sitar)">Asian Influences (Sitar - อินเดีย)</option>
+                        </optgroup>
+                        <optgroup label="กลุ่มเทคนิคและฟังเพื่อผ่อนคลาย (Functional Music)">
+                            <option value="Drone Ambient">Drone</option>
+                            <option value="Nature Sounds">Nature Sounds</option>
+                            <option value="Meditation Music">Meditation Music</option>
+                            <option value="8-bit Chiptune">8-bit Chiptune (Retro)</option>
+                            <option value="16-bit Chiptune">16-bit Chiptune</option>
+                            <option value="Solo Piano">Solo Piano</option>
+                            <option value="Fingerstyle Guitar">Fingerstyle Guitar</option>
+                            <option value="Folk Ballad">Folk Ballad</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 2) อารมณ์ Mood -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="smile" class="w-5 h-5 text-indigo-500"></i>
+                        2) อารมณ์ (Mood & Atmosphere)
+                    </label>
+                    <select id="mood" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-lg p-3 custom-scrollbar">
+                        <option value="" disabled selected>เลือกอารมณ์และบรรยากาศ...</option>
+                        <optgroup label="โหมดพลังงานสูง (High Energy)">
+                            <option value="Energetic">Energetic (มีพลัง)</option>
+                            <option value="Powerful">Powerful (ทรงพลัง)</option>
+                            <option value="Intense">Intense (เข้มข้น)</option>
+                            <option value="Aggressive">Aggressive (ดุดัน)</option>
+                            <option value="Anthemic">Anthemic (ยิ่งใหญ่)</option>
+                            <option value="Uplifting">Uplifting (ปลุกใจ)</option>
+                        </optgroup>
+                        <optgroup label="โหมดผ่อนคลาย (Relaxation)">
+                            <option value="Calm">Calm (สงบ)</option>
+                            <option value="Chill">Chill (ชิลๆ)</option>
+                            <option value="Peaceful">Peaceful (สันติ)</option>
+                            <option value="Mellow">Mellow (นุ่มนวล)</option>
+                            <option value="Dreamy">Dreamy (ชวนฝัน)</option>
+                            <option value="Serene">Serene (เงียบสงบ)</option>
+                        </optgroup>
+                        <optgroup label="โหมดเศร้า/ดิ่ง (Melancholy)">
+                            <option value="Sad">Sad (เศร้า)</option>
+                            <option value="Gloomy">Gloomy (หม่นหมอง)</option>
+                            <option value="Heartbreaking">Heartbreaking (ใจสลาย)</option>
+                            <option value="Lonely">Lonely (เหงา)</option>
+                            <option value="Somber">Somber (ขรึม)</option>
+                            <option value="Nostalgic">Nostalgic (คิดถึงอดีต)</option>
+                        </optgroup>
+                        <optgroup label="โหมดลึกลับ (Mystery)">
+                            <option value="Mysterious">Mysterious (ลึกลับ)</option>
+                            <option value="Eerie">Eerie (ขนลุก)</option>
+                            <option value="Tense">Tense (ตึงเครียด)</option>
+                            <option value="Suspenseful">Suspenseful (ระทึกขวัญ)</option>
+                            <option value="Dark">Dark (มืดมน)</option>
+                            <option value="Cinematic">Cinematic (แบบภาพยนตร์)</option>
+                        </optgroup>
+                        <optgroup label="โหมดสดใส (Bright)">
+                            <option value="Happy">Happy (มีความสุข)</option>
+                            <option value="Cheerful">Cheerful (ร่าเริง)</option>
+                            <option value="Playful">Playful (ขี้เล่น)</option>
+                            <option value="Optimistic">Optimistic (มองโลกแง่ดี)</option>
+                            <option value="Sunny">Sunny (สดใส)</option>
+                        </optgroup>
+                        <optgroup label="บรรยากาศและสภาพแวดล้อม (Atmospheric)">
+                            <option value="Ambient Atmosphere">Ambient (พื้นหลัง ล่องลอย)</option>
+                            <option value="Lo-fi Atmosphere">Lo-fi (เก่าๆ อบอุ่น มี Noise)</option>
+                            <option value="Futuristic">Futuristic (ล้ำสมัย)</option>
+                            <option value="Retro/Vintage">Retro/Vintage (ยุคเก่า แผ่นเสียง)</option>
+                            <option value="Acoustic/Raw">Acoustic/Raw (ดิบๆ ไม่แต่งเติม)</option>
+                        </optgroup>
+                        <optgroup label="โครงสร้างการใช้งาน (Functional Modes)">
+                            <option value="Background Mode">Background Mode (เพลงประกอบ)</option>
+                            <option value="Workout/Dance Mode">Workout/Dance Mode (ออกกำลัง/เต้น)</option>
+                            <option value="Focus/Study Mode">Focus/Study Mode (ใช้สมาธิ)</option>
+                            <option value="Epic/Trailer Mode">Epic/Trailer Mode (อลังการ)</option>
+                        </optgroup>
+                        <optgroup label="โหมดทางดนตรีทฤษฎี (Musical Modes)">
+                            <option value="Major (Ionian)">Major (มีความสุข มั่นคง)</option>
+                            <option value="Minor (Aeolian)">Minor (เศร้า หม่น)</option>
+                            <option value="Dorian">Dorian (สว่างปนเศร้า กลิ่นอาย Jazz)</option>
+                            <option value="Phrygian">Phrygian (ดุดัน ลึกลับ กลิ่นอายสเปน)</option>
+                            <option value="Lydian">Lydian (เพ้อฝัน โลกแฟนตาซี)</option>
+                            <option value="Mixolydian">Mixolydian (เท่ ผ่อนคลาย กลิ่นอาย Blues)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 3) เครื่องดนตรี -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="guitar" class="w-5 h-5 text-indigo-500"></i>
+                        3) เครื่องดนตรีหลัก (Instruments)
+                        <span class="text-sm font-normal text-slate-500 ml-2">(เลือกได้มากกว่า 1)</span>
+                    </label>
+                    
+                    <!-- Checkbox Container (Scrollable) -->
+                    <div class="w-full bg-slate-50 border border-slate-300 rounded-lg p-4 h-64 overflow-y-auto custom-scrollbar space-y-6">
+                        
+                        <!-- กลุ่มเครื่องสาย (Strings) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มเครื่องสาย (Strings)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Acoustic Guitar" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Acoustic Guitar</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Banjo" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Banjo</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Mandolin" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Mandolin</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Ukulele" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Ukulele</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Harp" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Harp</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Violin" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Violin</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Cello" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Cello</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="String Ensemble" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">String Ensemble</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Electric Guitar (Clean)" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Electric Guitar (Clean)</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Electric Guitar (Distorted)" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Electric Guitar (Distorted)</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Electric Bass" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Electric Bass</span></label>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มเครื่องเป่า (Woodwinds & Brass) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มเครื่องเป่า (Woodwinds & Brass)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Trumpet" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Trumpet</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Trombone" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Trombone</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="French Horn" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">French Horn</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Brass Section" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Brass Section</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Saxophone" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Saxophone</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Flute" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Flute</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Clarinet" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Clarinet</span></label>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มเครื่องเคาะและกลอง (Percussion & Drums) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มเครื่องเคาะและกลอง (Percussion & Drums)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Standard Rock/Pop Drum Kit" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Standard Rock/Pop Drum Kit</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Heavy Metal Drums" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Heavy Metal Drums</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="808 Hip Hop Beat" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">808 Hip Hop Beat</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Electronic Percussion" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Electronic Percussion</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Orchestral Percussion" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Orchestral Percussion</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="World Percussion" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">World Percussion (Conga, Bongo)</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Taiko Drums" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Taiko Drums</span></label>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มคีย์บอร์ดและเครื่องลิ่มนิ้ว (Keyboards) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มคีย์บอร์ดและเครื่องลิ่มนิ้ว (Keyboards)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Grand Piano" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Grand Piano</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Electric Piano" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Electric Piano</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Hammond B3 Organ" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Hammond B3 Organ</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Church Pipe Organ" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Church Pipe Organ</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Accordion" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Accordion</span></label>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มเสียงสังเคราะห์ (Synthesizers) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มเสียงสังเคราะห์ (Synthesizers)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Analog Leads" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Analog Leads</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Polyphonic Pads" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Polyphonic Pads</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Arpeggiated Synths" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Arpeggiated Synths</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Sub-bass" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Sub-bass</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Atmospheric Textures" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Atmospheric Textures</span></label>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มเครื่องดนตรีพื้นเมือง (World Instruments) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">กลุ่มเครื่องดนตรีพื้นเมือง (World Instruments)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Guzheng (กู่เจิง)" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Guzheng (กู่เจิง)</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Sitar" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Sitar</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Oud" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Oud</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Didgeridoo" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Didgeridoo</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Kalimba" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Kalimba</span></label>
+                            </div>
+                        </div>
+
+                        <!-- เสียงร้อง (Vocals) -->
+                        <div>
+                            <h4 class="font-medium text-slate-800 mb-2 border-b border-slate-200 pb-1">เสียงร้อง (Vocals)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Male Lead Vocals" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Male Lead Vocals</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Female Lead Vocals" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Female Lead Vocals</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Choir" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Choir (ประสานเสียง)</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Rap/Spoken Word" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Rap/Spoken Word</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="instrument" value="Ethereal Wordless Vocals" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 rounded border-slate-300"><span class="text-sm text-slate-700">Ethereal Wordless Vocals</span></label>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- 4) Tempo -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="timer" class="w-5 h-5 text-indigo-500"></i>
+                        4) จังหวะความเร็ว (Tempo)
+                    </label>
+                    <select id="tempo" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-lg p-3 custom-scrollbar">
+                        <option value="" disabled selected>เลือกระดับความเร็ว...</option>
+                        <optgroup label="หมวดความเร็วต่ำ (Slow Tempos: 40–76 BPM)">
+                            <option value="Grave (Very Slow, 40-45 BPM)">Grave / Very Slow (ช้ามาก ขรึม)</option>
+                            <option value="Adagio (Slow, 66-76 BPM)">Adagio / Slow (ช้า สง่างาม)</option>
+                            <option value="Spacious/Atmospheric">Spacious / Atmospheric (โปร่ง ลอยๆ)</option>
+                            <option value="Creeping">Creeping (ค่อยๆ คืบคลาน ระทึก)</option>
+                        </optgroup>
+                        <optgroup label="หมวดความเร็วปานกลาง (Medium Tempos: 76–120 BPM)">
+                            <option value="Andante (Walking Pace, 76-108 BPM)">Andante / Walking Pace (เดินปกติ เพลินๆ)</option>
+                            <option value="Moderato (Moderate, 108-120 BPM)">Moderato / Moderate (ปานกลาง)</option>
+                            <option value="Mid-tempo Groove">Mid-tempo Groove (โยกได้เล็กน้อย)</option>
+                            <option value="Languid/Relaxed">Languid / Relaxed (กลางๆ ผ่อนคลาย)</option>
+                        </optgroup>
+                        <optgroup label="หมวดความเร็วสูง (Fast Tempos: 120–168 BPM)">
+                            <option value="Allegro (Fast, 120-156 BPM)">Allegro / Fast (เร็ว สดใส)</option>
+                            <option value="Driving/Energetic">Driving / Energetic (ผลักดัน มีพลัง)</option>
+                            <option value="Upbeat">Upbeat (สนุกสนาน)</option>
+                            <option value="Vivace (Lively, 156-168 BPM)">Vivace / Lively (เร็วและร่าเริงมาก)</option>
+                        </optgroup>
+                        <optgroup label="หมวดความเร็วสูงมาก (Very Fast Tempos: 168–200+ BPM)">
+                            <option value="Presto (Very Fast, 168-200 BPM)">Presto / Very Fast (เร็วมาก)</option>
+                            <option value="Aggressive/Hyper">Aggressive / Hyper (ดุดัน)</option>
+                            <option value="Double-time">Double-time (เร็วเป็น 2 เท่า)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 5) เนื้อร้อง -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="mic" class="w-5 h-5 text-indigo-500"></i>
+                        5) เนื้อร้อง (Lyrics)
+                    </label>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="lyricType" value="no_lyrics" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                            <span class="text-slate-700">ไม่มีเนื้อร้อง (บรรเลง)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="lyricType" value="ai_lyrics" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500" checked>
+                            <span class="text-slate-700">ให้ AI ช่วยแต่งเนื้อร้อง</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="lyricType" value="custom_lyrics" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                            <span class="text-slate-700">ใช้เนื้อร้องนี้...</span>
+                        </label>
+                    </div>
+                    
+                    <!-- Textarea for Custom Lyrics -->
+                    <div id="customLyricsContainer" class="mt-4 hidden transition-all duration-300">
+                        <textarea id="customLyricsInput" rows="4" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-lg p-3 custom-scrollbar text-sm" placeholder="วางเนื้อเพลงของคุณที่นี่..."></textarea>
+                    </div>
+                </div>
+
+                <!-- 6) เป้าหมายของกิจกรรม -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <label class="flex items-center gap-2 text-lg font-semibold text-slate-800 mb-4">
+                        <i data-lucide="target" class="w-5 h-5 text-indigo-500"></i>
+                        6) เป้าหมายของกิจกรรม (Activity Goal)
+                    </label>
+                    <input type="text" id="goal" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-lg p-3" placeholder="เช่น ใช้ประกอบคลิป Vlog ท่องเที่ยว, ใช้เปิดตอนอ่านหนังสือ, มอบเป็นของขวัญวันเกิด...">
+                </div>
+
+                <!-- ปุ่ม สร้าง Prompt -->
+                <div class="mt-10 pb-10 flex justify-center">
+                    <button type="button" id="generateModalBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-2xl shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] hover:shadow-[0_6px_20px_rgba(79,70,229,0.23)] hover:-translate-y-1 transition-all duration-200 flex items-center gap-3 text-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none" disabled>
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        สร้าง Prompt
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+
+    </main>
+
+    <!-- Modal Popup สำหรับแสดง Prompt -->
+    <div id="promptModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity cursor-pointer"></div>
+        
+        <!-- Modal Content -->
+        <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col transform transition-all pointer-events-auto">
+                <!-- Header -->
+                <div class="p-4 bg-indigo-600 text-white flex justify-between items-center">
+                    <h2 class="text-xl font-semibold flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        Prompt ที่ได้
+                    </h2>
+                    <button id="closeModalBtn" class="text-indigo-100 hover:text-white transition-colors p-1 rounded-lg hover:bg-indigo-700">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <!-- Body -->
+                <div class="p-6 bg-slate-50 flex-grow overflow-y-auto max-h-[60vh] custom-scrollbar">
+                    <div id="outputText" class="text-slate-800 text-lg leading-relaxed whitespace-pre-wrap font-medium"></div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="p-4 bg-white border-t border-slate-200">
+                    <button id="copyBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-xl transition-colors duration-200 flex justify-center items-center gap-2">
+                        <i data-lucide="copy" class="w-5 h-5"></i>
+                        คัดลอก Prompt
+                    </button>
+                    <p id="copyFeedback" class="text-green-600 text-sm text-center mt-2 opacity-0 transition-opacity font-medium">คัดลอกสำเร็จ!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Form Elements
+        const formElements = {
+            genre: document.getElementById('genre'),
+            mood: document.getElementById('mood'),
+            tempo: document.getElementById('tempo'),
+            lyricRadios: document.querySelectorAll('input[name="lyricType"]'),
+            customLyricsContainer: document.getElementById('customLyricsContainer'),
+            customLyricsInput: document.getElementById('customLyricsInput'),
+            goal: document.getElementById('goal'),
+            instrumentCheckboxes: document.querySelectorAll('input[name="instrument"]')
+        };
+
+        // Output Elements
+        const outputElements = {
+            outputText: document.getElementById('outputText'),
+            copyBtn: document.getElementById('copyBtn'),
+            copyFeedback: document.getElementById('copyFeedback')
+        };
+
+        // Modal Elements
+        const modalElements = {
+            modal: document.getElementById('promptModal'),
+            backdrop: document.getElementById('modalBackdrop'),
+            closeBtn: document.getElementById('closeModalBtn'),
+            generateBtn: document.getElementById('generateModalBtn')
+        };
+
+        // Default template logic
+        function generatePrompt() {
+            const genre = formElements.genre.value || '[ระบุแนวเพลง]';
+            const mood = formElements.mood.value || '[ระบุอารมณ์]';
+            
+            // Get all selected checkboxes for instruments
+            const selectedInstruments = Array.from(document.querySelectorAll('input[name="instrument"]:checked')).map(cb => cb.value);
+            const instrument = selectedInstruments.length > 0 ? selectedInstruments.join(', ') : '[ระบุเครื่องดนตรี]';
+            
+            const tempo = formElements.tempo.value || '[ระบุจังหวะ]';
+            const goal = formElements.goal.value.trim() || '[ระบุเป้าหมายของกิจกรรม]';
+            
+            // Logic for lyrics
+            let lyricValue = document.querySelector('input[name="lyricType"]:checked').value;
+            let lyricText = '';
+            
+            if (lyricValue === 'no_lyrics') {
+                lyricText = 'เป็นดนตรีบรรเลงไม่มีเนื้อร้อง';
+            } else if (lyricValue === 'ai_lyrics') {
+                lyricText = 'ให้ AI ช่วยแต่งเนื้อร้องที่เหมาะสม';
+            } else if (lyricValue === 'custom_lyrics') {
+                const customText = formElements.customLyricsInput.value.trim();
+                if(customText) {
+                    lyricText = `ใช้เนื้อร้องดังต่อไปนี้:\n"${customText}"\n`;
+                } else {
+                    lyricText = 'ใช้เนื้อร้องที่เตรียมไว้ (กรุณาใส่เนื้อร้อง)';
+                }
+            }
+
+            // Construct Final Prompt based on user structure:
+            // สร้างเพลงแนว [1)แนวเพลง] ที่มีอารมณ์ [2) อารมณ์ Mood] โดยเน้นเสียงของ [3) เครื่องดนตรี] 
+            // จังหวะความเร็วแบบ [4)Tempo] โดย [5)เนื้อร้อง] เพื่อใช้สำหรับ [6) เป้าหมายของกิจกรรม]
+            
+            let finalPrompt = `สร้างเพลงแนว ${genre} ที่มีอารมณ์ ${mood} โดยเน้นเสียงของ ${instrument} จังหวะความเร็วแบบ ${tempo} โดย${lyricText} เพื่อใช้สำหรับ ${goal}`;
+
+            // Check if user has interacted with anything
+            const isTouched = formElements.genre.value || formElements.mood.value || selectedInstruments.length > 0 || formElements.tempo.value || formElements.goal.value || (lyricValue === 'custom_lyrics' && formElements.customLyricsInput.value);
+
+            // Update text in background
+            outputElements.outputText.textContent = finalPrompt;
+
+            if (isTouched) {
+                modalElements.generateBtn.disabled = false;
+            } else {
+                modalElements.generateBtn.disabled = true;
+            }
+        }
+
+        // Modal Actions
+        modalElements.generateBtn.addEventListener('click', () => {
+            modalElements.modal.classList.remove('hidden');
+        });
+
+        const closeModal = () => {
+            modalElements.modal.classList.add('hidden');
+        };
+
+        modalElements.closeBtn.addEventListener('click', closeModal);
+        modalElements.backdrop.addEventListener('click', closeModal);
+
+        // Event Listeners for Live Update
+        const inputs = [formElements.genre, formElements.mood, formElements.tempo, formElements.customLyricsInput, formElements.goal];
+        
+        inputs.forEach(input => {
+            input.addEventListener('input', generatePrompt);
+            input.addEventListener('change', generatePrompt);
+        });
+
+        // Event Listener for Instrument Checkboxes
+        formElements.instrumentCheckboxes.forEach(cb => {
+            cb.addEventListener('change', generatePrompt);
+        });
+
+        // Event Listener for Radio Buttons (Lyrics)
+        formElements.lyricRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'custom_lyrics') {
+                    formElements.customLyricsContainer.classList.remove('hidden');
+                } else {
+                    formElements.customLyricsContainer.classList.add('hidden');
+                }
+                generatePrompt();
+            });
+        });
+
+        // Copy Button Logic
+        outputElements.copyBtn.addEventListener('click', () => {
+            const textToCopy = outputElements.outputText.textContent;
+            if(!textToCopy) return;
+
+            // แก้ไขข้อผิดพลาดของ Clipboard API ใน iframe โดยใช้คำสั่ง document.execCommand แทน
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            // ซ่อน textarea เพื่อไม่ให้กระทบกับหน้าจอ
+            textArea.style.position = "fixed";
+            textArea.style.top = "-9999px";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Unable to copy', err);
+            }
+            document.body.removeChild(textArea);
+        });
+
+        function showCopyFeedback() {
+            outputElements.copyFeedback.classList.remove('opacity-0');
+            setTimeout(() => {
+                outputElements.copyFeedback.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        // Initialize empty state
+        generatePrompt();
+
+    </script>
+</body>
+</html>
